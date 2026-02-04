@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+:root{
+  --pink:#ff4d6d;
+  --soft:#ffb3c6;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(120deg,#ff4d6d,#ff8fab,#ffc2d1);
+  overflow:hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* floating background blobs */
+.blob{
+  position:absolute;
+  width:300px;
+  height:300px;
+  background:rgba(255,255,255,0.15);
+  border-radius:50%;
+  filter: blur(30px);
+  animation: float 18s infinite alternate ease-in-out;
+}
+.blob:nth-child(1){top:-80px;left:-80px}
+.blob:nth-child(2){bottom:-100px;right:-60px;animation-duration:22s}
+
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(-120px)}
+}
+
+/* card */
+.card{
+  position:relative;
+  z-index:2;
+  background:white;
+  width:90%;
+  max-width:380px;
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,.25);
+  animation: pop 1s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(.7);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+
+h1{
+  color:var(--pink);
+  margin-bottom:4px;
+}
+h2{
+  color:#ff85a2;
+  font-weight:500;
+  margin-top:0;
+}
+
+#typing{
+  min-height:90px;
+  color:#555;
+  font-size:16px;
+  line-height:1.4;
+}
+
+/* glowing love text */
+.love{
+  font-size:22px;
+  font-weight:700;
+  color:var(--pink);
+  margin-top:10px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+/* buttons */
+.buttons{
+  margin-top:25px;
+  height:90px;
+  position:relative;
+}
+button{
+  padding:12px 28px;
+  border-radius:999px;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+  position:absolute;
+  transition:.25s ease;
+}
+#yes{
+  background:var(--pink);
+  color:white;
+  left:50%;
+  transform:translateX(-120%);
+  box-shadow:0 10px 20px rgba(255,77,109,.4);
+}
+#yes:hover{transform:translateX(-120%) scale(1.08)}
+
+#no{
+  background:#eee;
+  left:50%;
+  transform:translateX(20%);
+}
+
+/* floating emojis */
+.float{
+  position:fixed;
+  animation: rise 4s linear forwards;
+  pointer-events:none;
+}
+@keyframes rise{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="blob"></div>
+<div class="blob"></div>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <h2>My Jalebi 💌</h2>
+
+  <p id="typing"></p>
+  <div class="love">I Love You 😚💗💞</div>
+
+  <div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+</div>
+
+<script>
+/* typing animation */
+const text = 
+"Tumhari har smile meri duniya soft aur bright bana deti hai. ✨\n" +
+"With you, everything feels warmer, cuter, and perfectly right. 💕\n" +
+"So… will you choose me today and always? 😘";
+
+let i=0;
+const speed=45;
+const typing=document.getElementById("typing");
+
+(function type(){
+  if(i<text.length){
+    typing.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,speed);
+  }
+})();
+
+/* no button escape */
+const no=document.getElementById("no");
+function run(){
+  no.style.left=Math.random()*(window.innerWidth-120)+"px";
+  no.style.top=Math.random()*(window.innerHeight-120)+"px";
+}
+no.addEventListener("mouseenter",run);
+no.addEventListener("touchstart",run);
+
+/* yes click */
+document.getElementById("yes").onclick=()=>{
+  document.body.innerHTML=`
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;">
+      <div>
+        <h1 style="font-size:40px;">She Said YES 💕</h1>
+        <h2>My Jalebi 🫶💗</h2>
+        <p style="font-size:20px;">
+          You’re my favorite feeling,  
+          my safe place, my forever. 💖
+        </p>
+        <p style="margin-top:25px;font-size:18px;">
+          — Yours always,<br><strong>Rabbit 🐰❤️</strong>
+        </p>
+      </div>
+    </div>`;
+  setInterval(floats,130);
+}
+
+/* floating hearts & kisses */
+function floats(){
+  const e=document.createElement("div");
+  e.className="float";
+  e.innerHTML=["❤️","😚","🥰","💖","🤗","🐰","🍯"][Math.floor(Math.random()*7)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=Math.random()*22+18+"px";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),4000);
+}
+</script>
+
+</body>
+</html>
